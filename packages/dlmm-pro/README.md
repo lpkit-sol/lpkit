@@ -60,4 +60,24 @@ token.reasons; // plain-English reasons
 
 Two DLMM Pro rules go beyond DAMM v2: an only-token-b pool needs SOL, USDC or a badged mint as token Y, and a creator's reward mint cannot keep a freeze authority unless it is SOL, USDC or badged.
 
-Planned next: multi-range positions.
+## Position reader
+
+A DLMM Pro position is one NFT holding up to 45 price ranges. The reader describes each range and the totals.
+
+```ts
+import { fetchPositionsByOwner, fetchPosition } from "@lpkit-sol/dlmm-pro/positions";
+
+const positions = await fetchPositionsByOwner(connection, "<wallet address>"); // largest first
+
+const p = positions[0];
+p.ranges; // [{ tickLower, tickUpper, priceLowerRaw, priceUpperRaw, inRange, liquidity, amounts, unclaimedFees, rewards }]
+p.rangesInPrice; // ranges that contain the current price and earn fees
+p.totals.amounts; // { tokenA, tokenB } at the current pool price, rounded down
+p.totals.unclaimedFees; // what a refresh would leave claimable
+p.totals.rewards; // [{ index, mint, credited, pending }]
+p.vesting; // schedule and releasable liquidity, or null
+```
+
+Unclaimed fees follow the SDK's fee growth rules and match its `getClaimableFees`. Pending rewards are an estimate from the formulas in Meteora's docs (the SDK has no reward quote); `credited` is what the program already holds. `fetchPositionsByOwner` needs an RPC that allows `getTokenAccountsByOwner`. With accounts you already have, use `classifyPosition` with `decodePositionArrayAccount`, `decodeTickArrayAccount` and `decodePoolAccount`.
+
+Not covered yet: limit orders.
