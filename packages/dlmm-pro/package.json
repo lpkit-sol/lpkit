@@ -1,0 +1,83 @@
+{
+  "name": "@lpkit-sol/dlmm-pro",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Read-only helpers for Meteora DLMM Pro pools. Unofficial.",
+  "keywords": [
+    "solana",
+    "meteora",
+    "dlmm",
+    "dlmm-pro",
+    "liquidity",
+    "amm",
+    "lp",
+    "defi"
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/lpkit-sol/lpkit/tree/main/packages/dlmm-pro#readme",
+  "bugs": {
+    "url": "https://github.com/lpkit-sol/lpkit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lpkit-sol/lpkit.git",
+    "directory": "packages/dlmm-pro"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./classify": {
+      "import": {
+        "types": "./dist/classify/index.d.ts",
+        "default": "./dist/classify/index.js"
+      },
+      "require": {
+        "types": "./dist/classify/index.d.cts",
+        "default": "./dist/classify/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@lpkit-sol/core": "^0.1.0",
+    "bn.js": "^5.2.1"
+  },
+  "peerDependencies": {
+    "@meteora-ag/dlmm-pro-sdk": "^0.1.4",
+    "@solana/spl-token": "^0.4.8",
+    "@solana/web3.js": "^1.98.4"
+  },
+  "devDependencies": {
+    "@meteora-ag/dlmm-pro-sdk": "0.1.4",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "@types/bn.js": "^5.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

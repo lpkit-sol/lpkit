@@ -2,6 +2,12 @@
 
 All notable changes to the published packages. Versions follow [semver](https://semver.org/); while lpkit is 0.x, a minor version may contain breaking changes.
 
+## Unreleased
+
+### Added
+
+- `@lpkit-sol/dlmm-pro` (in development, not published): pool classifier for Meteora DLMM Pro (fee schedule and the fee in effect now, dynamic fee, collect fee mode, pool type, partner, price, activation schedules, liquidity mining).
+
 ## 0.3.0 (2026-11-08)
 
 `@lpkit-sol/damm-v2` and `@lpkit-sol/lpkit`. `@lpkit-sol/core` is unchanged at 0.1.0.

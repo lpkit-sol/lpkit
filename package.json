@@ -6,6 +6,7 @@
   "workspaces": [
     "packages/core",
     "packages/damm-v2",
+    "packages/dlmm-pro",
     "packages/lpkit",
     "apps/dashboard"
   ],
