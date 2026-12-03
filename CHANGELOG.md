@@ -2,12 +2,17 @@
 
 All notable changes to the published packages. Versions follow [semver](https://semver.org/); while lpkit is 0.x, a minor version may contain breaking changes.
 
-## Unreleased
+## @lpkit-sol/dlmm-pro 0.1.0 (unreleased)
+
+First release of `@lpkit-sol/dlmm-pro`, for Meteora DLMM Pro (beta). The other packages are unchanged.
 
 ### Added
 
-- `@lpkit-sol/dlmm-pro` (in development, not published): pool classifier for Meteora DLMM Pro (fee schedule and the fee in effect now, dynamic fee, collect fee mode, pool type, partner, price, activation schedules, liquidity mining) and public fee presets (every static config with its tick spacing, fee schedule, fee token, dynamic fee and liquidity mining) and a Token-2022 compatibility check (access registry token badges, the only-token-b fee token rule and the creator reward freeze authority rule) and a position reader (every range with value, unclaimed fees matching the SDK, rewards, locks and vesting).
-- Dashboard: DLMM Pro pools, positions (with a table of price ranges), token checks and fee presets, detected by the account's program.
+- Pool classifier for Meteora DLMM Pro (fee schedule and the fee in effect now, dynamic fee, collect fee mode, pool type, partner, price, activation schedules, liquidity mining).
+- Public fee presets (every static config with its tick spacing, fee schedule, fee token, dynamic fee and liquidity mining). All 1,848 mainnet configs matched the tables in Meteora's docs.
+- Token-2022 compatibility check (access registry token badges, the only-token-b fee token rule and the creator reward freeze authority rule).
+- Position reader (every range with value, unclaimed fees matching the SDK, rewards, locks and vesting).
+- Dashboard (not on npm): DLMM Pro pools, positions (with a table of price ranges), token checks and fee presets, detected by the account's program.
 
 ## 0.3.0 (2026-11-08)
 

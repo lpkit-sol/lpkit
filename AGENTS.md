@@ -25,6 +25,8 @@ Everything is exported from `@lpkit-sol/lpkit` and from `@lpkit-sol/damm-v2`, an
 | `@lpkit-sol/damm-v2/token-compat` | `fetchTokenCompatibility`                 | `checkTokenCompatibility`                                           |
 | `@lpkit-sol/damm-v2/positions`    | `fetchPositionsByOwner`, `fetchPosition`  | `classifyPosition`, `decodePositionAccount`, `decodeVestingAccount` |
 
+Meteora DLMM Pro (beta) has its own package, `@lpkit-sol/dlmm-pro`, with the same four subpaths (`/classify`, `/presets`, `/token-compat`, `/positions`) and the same function names, plus `decodeStaticConfigAccount`, `decodePositionArrayAccount` and `decodeTickArrayAccount`. It is not re-exported by `@lpkit-sol/lpkit`; import it directly. DLMM Pro positions have up to 45 price ranges (`ranges`), and pending rewards there are an estimate (`pending`) next to what the program already credited (`credited`).
+
 An installable agent skill with worked examples lives in [`skills/lpkit/SKILL.md`](skills/lpkit/SKILL.md).
 
 For transactions (creating pools, swaps, claims) and for Meteora's own documentation, use Meteora's resources: the docs at https://docs.meteora.ag, the documentation MCP at https://docs.meteora.ag/mcp, and Meteora's agent skill. lpkit complements them.

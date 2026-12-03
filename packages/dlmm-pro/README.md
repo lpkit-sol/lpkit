@@ -1,8 +1,14 @@
 # @lpkit-sol/dlmm-pro
 
-Read-only helpers for Meteora DLMM Pro pools. **In development, not published yet.** Independent and unofficial: not affiliated with Meteora.
+Read-only helpers for Meteora DLMM Pro: pools, public fee presets, Token-2022 checks and positions. Independent and unofficial: not affiliated with Meteora. It never signs or sends transactions and never asks for keys.
 
-DLMM Pro is in beta and Meteora says it may change in breaking ways. This package follows the official [DLMM Pro docs](https://docs.meteora.ag) and builds on `@meteora-ag/dlmm-pro-sdk`.
+```bash
+npm install @lpkit-sol/dlmm-pro @meteora-ag/dlmm-pro-sdk @solana/web3.js@^1 @solana/spl-token@^0.4
+```
+
+The DAMM v2 helpers live in [`@lpkit-sol/damm-v2`](../damm-v2). Both packages use the same names (`fetchPoolClassification`, `fetchPosition`, ...), so import each from its own package.
+
+DLMM Pro is in beta and Meteora says it may change in breaking ways, so this package pins `@meteora-ag/dlmm-pro-sdk` to `^0.1.4` (0.1.x). It follows the official [DLMM Pro docs](https://docs.meteora.ag).
 
 ## Pool classifier
 

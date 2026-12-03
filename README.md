@@ -18,12 +18,13 @@ Open-source toolkit for developers building liquidity-provider (LP) tools on Sol
 npm install @lpkit-sol/lpkit @meteora-ag/cp-amm-sdk @coral-xyz/anchor@^0.31 @solana/web3.js@^1 @solana/spl-token@^0.4
 ```
 
-| Package                                  | Contents                                                            |
-| ---------------------------------------- | ------------------------------------------------------------------- |
-| [`@lpkit-sol/lpkit`](packages/lpkit)     | Re-exports every package below                                      |
-| [`@lpkit-sol/core`](packages/core)       | Protocol-neutral types                                              |
-| [`@lpkit-sol/damm-v2`](packages/damm-v2) | Meteora DAMM v2: pools, fee presets, token compatibility, positions |
-| [`apps/dashboard`](apps/dashboard)       | Public read-only web dashboard (not published to npm)               |
+| Package                                    | Contents                                                                    |
+| ------------------------------------------ | --------------------------------------------------------------------------- |
+| [`@lpkit-sol/lpkit`](packages/lpkit)       | Re-exports `core` and `damm-v2`                                             |
+| [`@lpkit-sol/core`](packages/core)         | Protocol-neutral types                                                      |
+| [`@lpkit-sol/damm-v2`](packages/damm-v2)   | Meteora DAMM v2: pools, fee presets, token compatibility, positions         |
+| [`@lpkit-sol/dlmm-pro`](packages/dlmm-pro) | Meteora DLMM Pro (beta): pools, fee presets, token compatibility, positions |
+| [`apps/dashboard`](apps/dashboard)         | Public read-only web dashboard (not published to npm)                       |
 
 ## Example
 
@@ -76,6 +77,7 @@ Read-only building blocks first:
 - **Fee presets** _(released in 0.1.0, see [`@lpkit-sol/damm-v2`](packages/damm-v2#fee-presets))_: list and decode the public fee configurations (Constant, Decaying linear/exponential, Market Cap).
 - **Token compatibility check** _(released in 0.2.0, see [`@lpkit-sol/damm-v2`](packages/damm-v2#token-compatibility-check))_: detect Token-2022 extensions (transfer fee, transfer hook, permissioned) that block or change DAMM v2 pools.
 - **Position reader** _(released in 0.3.0, see [`@lpkit-sol/damm-v2`](packages/damm-v2#position-reader))_: read a wallet's positions with value, unclaimed fees and rewards, lock split and vesting progress.
+- **DLMM Pro** _(0.1.0, see [`@lpkit-sol/dlmm-pro`](packages/dlmm-pro))_: the same four read-only tools for Meteora DLMM Pro, including positions with up to 45 price ranges.
 - **Claim and batch-close builders** _(planned)_: build the instructions; the user signs.
 
 Support for other Meteora products will only be added after their official documentation is public.
