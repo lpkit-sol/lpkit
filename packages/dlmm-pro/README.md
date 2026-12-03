@@ -43,4 +43,21 @@ picks[0]?.address; // config to pass when creating a pool
 
 For one config, use `fetchFeePreset(connection, address)`, or `classifyConfig` with `decodeStaticConfigAccount`.
 
-Planned next: Token-2022 compatibility (access registry badges and the OnlyY rule) and multi-range positions.
+## Token compatibility check
+
+DLMM Pro accepts SPL Token mints and Token-2022 mints whose extensions are only a transfer fee, metadata, or a transfer hook with no program and no authority. Any other extension needs a token badge in Meteora's access registry program. The Token-2022 native mint is never accepted.
+
+```ts
+import { fetchTokenCompatibility } from "@lpkit-sol/dlmm-pro/token-compat";
+
+const token = await fetchTokenCompatibility(connection, "<mint address>");
+
+token.status; // "supported" | "supported-with-token-badge" | "requires-token-badge" | "unsupported"
+token.feeTokenForOnlyTokenB; // can it be token Y of a pool that collects fees only in token Y?
+token.creatorRewardMint; // can a pool creator use it as a liquidity mining reward?
+token.reasons; // plain-English reasons
+```
+
+Two DLMM Pro rules go beyond DAMM v2: an only-token-b pool needs SOL, USDC or a badged mint as token Y, and a creator's reward mint cannot keep a freeze authority unless it is SOL, USDC or badged.
+
+Planned next: multi-range positions.

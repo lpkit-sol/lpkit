@@ -57,6 +57,16 @@
         "types": "./dist/presets/index.d.cts",
         "default": "./dist/presets/index.cjs"
       }
+    },
+    "./token-compat": {
+      "import": {
+        "types": "./dist/token-compat/index.d.ts",
+        "default": "./dist/token-compat/index.js"
+      },
+      "require": {
+        "types": "./dist/token-compat/index.d.cts",
+        "default": "./dist/token-compat/index.cjs"
+      }
     }
   },
   "files": [
