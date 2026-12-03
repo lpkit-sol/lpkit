@@ -8,7 +8,7 @@
 
 Open-source toolkit for developers building liquidity-provider (LP) tools on Solana. It starts with **Meteora DAMM v2** and is designed so new pool types can be added as separate adapters.
 
-**Not a developer?** Use the free, read-only dashboard: **[lpkit-sol.github.io/lpkit](https://lpkit-sol.github.io/lpkit/)**. Paste a pool, a token or a position and read it in plain language, or browse every public fee preset.
+**Not a developer?** Use the free, read-only dashboard: **[lpkit-sol.github.io/lpkit](https://lpkit-sol.github.io/lpkit/)**. Paste a DAMM v2 or DLMM Pro pool, a token or a position and read it in plain language, or browse every public fee preset.
 
 ## Status
 

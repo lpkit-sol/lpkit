@@ -172,6 +172,7 @@ Thumbs.db
 
 # --- lpkit: generated dashboard data ---
 apps/dashboard/public/presets.json
+apps/dashboard/public/dlmm-pro-presets.json
 
 # --- local Claude Code config ---
 .claude/

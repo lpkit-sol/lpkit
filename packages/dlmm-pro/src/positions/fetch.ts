@@ -20,14 +20,28 @@ const toKey = (key: PublicKey | string) => (typeof key === "string" ? new Public
 const withReward = (state: DlmmProPoolState) =>
   (state.pool.extensions & LIQUIDITY_MINING_BIT) !== 0;
 
+// Solana's limit for one getMultipleAccounts call. Some free RPCs allow fewer and say so in
+// the error, for example "A maximum of 10 accounts is allowed".
+const MAX_ACCOUNTS_PER_CALL = 100;
+const RPC_LIMIT = /maximum of (\d+) accounts/i;
+
+/** getMultipleAccountsInfo in chunks, shrinking the chunk once if the RPC reports a lower limit. */
 async function getAccounts(
   connection: Connection,
   keys: PublicKey[],
   commitment?: Commitment,
 ): Promise<(AccountInfo<Buffer> | null)[]> {
+  let size = MAX_ACCOUNTS_PER_CALL;
   const out: (AccountInfo<Buffer> | null)[] = [];
-  for (let i = 0; i < keys.length; i += 100) {
-    out.push(...(await connection.getMultipleAccountsInfo(keys.slice(i, i + 100), commitment)));
+  for (let i = 0; i < keys.length;) {
+    try {
+      out.push(...(await connection.getMultipleAccountsInfo(keys.slice(i, i + size), commitment)));
+      i += size;
+    } catch (error) {
+      const limit = Number(RPC_LIMIT.exec(error instanceof Error ? error.message : "")?.[1]);
+      if (!(limit > 0 && limit < size)) throw error;
+      size = limit;
+    }
   }
   return out;
 }

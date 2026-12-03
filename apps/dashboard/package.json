@@ -2,7 +2,7 @@
   "name": "@lpkit-sol/dashboard",
   "version": "0.0.0",
   "private": true,
-  "description": "Public read-only dashboard for Meteora DAMM v2, built on lpkit. Not affiliated with Meteora.",
+  "description": "Public read-only dashboard for Meteora DAMM v2 and DLMM Pro, built on lpkit. Not affiliated with Meteora.",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
@@ -17,7 +17,9 @@
     "@meteora-ag/cp-amm-sdk": "^1.5.1",
     "@solana/spl-token": "^0.4.15",
     "@solana/web3.js": "^1.99.0",
-    "buffer": "^6.0.3"
+    "buffer": "^6.0.3",
+    "@lpkit-sol/dlmm-pro": "0.0.0",
+    "@meteora-ag/dlmm-pro-sdk": "0.1.4"
   },
   "devDependencies": {
     "vite": "^8.3.5",

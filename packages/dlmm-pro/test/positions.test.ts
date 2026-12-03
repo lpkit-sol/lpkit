@@ -371,3 +371,26 @@ describe("reward estimate", () => {
     expect(later.totals.rewards[0]?.pending).toBe("86399999");
   });
 });
+
+describe("RPC account limits", () => {
+  it("splits calls when the RPC allows fewer accounts", async () => {
+    const f = fixture("permanently-locked");
+    const base = fixtureConnection(f);
+    const sizes: number[] = [];
+    const limited = fixtureConnection(f, {
+      getMultipleAccountsInfo: async (keys: PublicKey[]) => {
+        sizes.push(keys.length);
+        if (keys.length > 10) {
+          throw new Error(
+            '403 : {"error":{"code":-32602,"message":"A maximum of 10 accounts is allowed."}}',
+          );
+        }
+        return base.getMultipleAccountsInfo(keys);
+      },
+    });
+    const c = await fetchPosition(limited, f.address);
+    expect(c.ranges).toHaveLength(classify("permanently-locked").ranges.length);
+    expect(c.totals.unclaimedFees).toEqual(classify("permanently-locked").totals.unclaimedFees);
+    expect(Math.max(...sizes.filter((n) => n <= 10))).toBeLessThanOrEqual(10);
+  });
+});

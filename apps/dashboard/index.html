@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Read-only dashboard for Meteora DAMM v2: pools, LP positions, public fee presets and Token-2022 checks. Built on the open-source lpkit."
+      content="Read-only dashboard for Meteora DAMM v2 and DLMM Pro: pools, LP positions, public fee presets and Token-2022 checks. Built on the open-source lpkit."
     />
-    <title>lpkit dashboard — Meteora DAMM v2</title>
+    <title>lpkit dashboard — Meteora DAMM v2 and DLMM Pro</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
@@ -15,7 +15,7 @@
       <div class="wrap top-row">
         <div>
           <p class="brand">lpkit <span>dashboard</span></p>
-          <p class="tagline">Read Meteora DAMM v2 pools in plain language.</p>
+          <p class="tagline">Read Meteora DAMM v2 and DLMM Pro in plain language.</p>
         </div>
         <a class="gh" href="https://github.com/lpkit-sol/lpkit" target="_blank" rel="noopener"
           >GitHub</a
@@ -35,7 +35,7 @@
         <form id="pool-form" class="lookup">
           <input
             id="pool-input"
-            placeholder="DAMM v2 pool address"
+            placeholder="DAMM v2 or DLMM Pro pool address"
             spellcheck="false"
             autocomplete="off"
           />
@@ -73,6 +73,13 @@
       <section id="tab-presets" class="panel" hidden>
         <div class="filters">
           <label
+            >Protocol
+            <select id="f-protocol">
+              <option value="damm-v2">DAMM v2</option>
+              <option value="dlmm-pro">DLMM Pro</option>
+            </select>
+          </label>
+          <label
             >Fee schedule
             <select id="f-schedule">
               <option value="">All</option>
@@ -87,6 +94,18 @@
           <label
             >Starting fee
             <select id="f-start">
+              <option value="">All</option>
+            </select>
+          </label>
+          <label
+            >Ending fee
+            <select id="f-end">
+              <option value="">All</option>
+            </select>
+          </label>
+          <label id="f-tick-label" hidden
+            >Tick spacing
+            <select id="f-tick">
               <option value="">All</option>
             </select>
           </label>

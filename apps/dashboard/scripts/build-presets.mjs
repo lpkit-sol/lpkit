@@ -1,4 +1,5 @@
-// Write public/presets.json with every public DAMM v2 fee preset, read-only.
+// Write public/presets.json (DAMM v2) and public/dlmm-pro-presets.json (DLMM Pro) with every
+// public fee preset, read-only.
 // The dashboard loads this file instead of calling getProgramAccounts from the browser.
 //
 // Usage (after `npm run build` in the repository root):
@@ -39,3 +40,29 @@ writeFileSync(
   }),
 );
 console.log(`Wrote ${compact.length} presets at slot ${slot}`);
+
+// DLMM Pro static configs, written to public/dlmm-pro-presets.json.
+const { fetchPublicFeePresets: fetchDlmmPresets } = await import("@lpkit-sol/dlmm-pro/presets");
+const dlmm = await fetchDlmmPresets(connection);
+const dlmmCompact = dlmm.map((p) => ({
+  address: p.address,
+  index: p.index,
+  feeSchedule: p.feeSchedule,
+  startBps: p.baseFee.kind === "unknown" ? null : p.baseFee.startingFee.bps,
+  endBps: p.baseFee.kind === "unknown" ? null : p.baseFee.endingFee.bps,
+  collectMode: p.feeCollection.mode,
+  dynamicFee: p.dynamicFee.enabled,
+  tickSpacing: p.tickSpacing,
+  liquidityMining: p.liquidityMining,
+  activationType: p.activationType,
+}));
+writeFileSync(
+  new URL("../public/dlmm-pro-presets.json", import.meta.url),
+  JSON.stringify({
+    generatedAt: new Date().toISOString(),
+    slot,
+    count: dlmmCompact.length,
+    presets: dlmmCompact,
+  }),
+);
+console.log(`Wrote ${dlmmCompact.length} DLMM Pro presets`);
