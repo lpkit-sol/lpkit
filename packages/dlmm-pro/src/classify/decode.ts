@@ -12,12 +12,18 @@ export interface DlmmProPoolState {
   extensions: DecodedPoolExtensions;
 }
 
-let program: ReturnType<typeof createDlmmProProgram> | undefined;
+/** The parts of the SDK's Anchor account coder this package uses. */
+export interface AccountCoder {
+  decode(name: string, data: Buffer): unknown;
+  memcmp(name: string): { offset: number; bytes: string };
+}
 
-/** The SDK's Anchor program, used only for its account coder (no RPC calls). */
-function getProgram() {
-  program ??= createDlmmProProgram({} as Connection);
-  return program;
+let coder: AccountCoder | undefined;
+
+/** The account coder of the SDK's Anchor program (no RPC calls). */
+export function getCoder(): AccountCoder {
+  coder ??= createDlmmProProgram({} as Connection).coder.accounts as unknown as AccountCoder;
+  return coder;
 }
 
 /**
@@ -29,7 +35,7 @@ function getProgram() {
 export function decodePoolAccount(data: Uint8Array): DlmmProPoolState {
   const buffer = Buffer.from(data);
   return {
-    pool: getProgram().coder.accounts.decode("pool", buffer) as Pool,
+    pool: getCoder().decode("pool", buffer) as Pool,
     extensions: decodePoolExtensionsFromData(buffer),
   };
 }

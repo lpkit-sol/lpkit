@@ -24,14 +24,17 @@ function settledFee(baseFee: BaseFeeConfig, initSqrtPrice: BN, sqrtPrice: BN): B
   return getBaseFeeNumerator(baseFee, new BN(0), new BN(1), initSqrtPrice, sqrtPrice);
 }
 
+// Square-root price 1.0 in Q64.64. The settled fee does not depend on price; configs have none.
+const SQRT_PRICE_ONE = new BN(1).shln(64);
+
 /**
  * Decode the 31-byte base fee data. Offsets follow Meteora's DLMM Pro account reference
  * (developer-guides/dlmm-pro/program/accounts, BaseFeeConfig).
  */
 export function classifyBaseFee(
   baseFee: BaseFeeConfig,
-  initSqrtPrice: BN,
-  sqrtPrice: BN,
+  initSqrtPrice: BN = SQRT_PRICE_ONE,
+  sqrtPrice: BN = SQRT_PRICE_ONE,
 ): BaseFeeClassification {
   const mode = baseFee.baseFeeMode;
   const data = Buffer.from(baseFee.data);

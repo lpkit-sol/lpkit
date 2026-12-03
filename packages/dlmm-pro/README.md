@@ -22,4 +22,25 @@ pool.price.raw; // token Y base units per token X base unit
 
 `tokenA` is DLMM Pro's token X and `tokenB` is token Y. With a pool you already fetched with the SDK, call `classifyPool(address, await client.state.fetchPoolWithExtensions(address), { currentPoint })`, or decode raw bytes with `decodePoolAccount(data)`.
 
-Planned next: public fee presets, Token-2022 compatibility (access registry badges and the OnlyY rule) and multi-range positions.
+## Fee presets
+
+Pools created from a static config take its tick spacing, fee schedule, fee token and extensions. `fetchPublicFeePresets` lists every public static config, sorted by index.
+
+```ts
+import { fetchPublicFeePresets } from "@lpkit-sol/dlmm-pro/presets";
+
+const presets = await fetchPublicFeePresets(connection); // one getProgramAccounts call
+
+const picks = presets.filter(
+  (p) =>
+    p.tickSpacing === 16 &&
+    p.feeSchedule === "constant" &&
+    p.feeCollection.mode === "only-token-b" &&
+    !p.liquidityMining,
+);
+picks[0]?.address; // config to pass when creating a pool
+```
+
+For one config, use `fetchFeePreset(connection, address)`, or `classifyConfig` with `decodeStaticConfigAccount`.
+
+Planned next: Token-2022 compatibility (access registry badges and the OnlyY rule) and multi-range positions.
