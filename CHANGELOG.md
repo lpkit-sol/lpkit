@@ -2,7 +2,7 @@
 
 All notable changes to the published packages. Versions follow [semver](https://semver.org/); while lpkit is 0.x, a minor version may contain breaking changes.
 
-## @lpkit-sol/dlmm-pro 0.1.0 (unreleased)
+## @lpkit-sol/dlmm-pro 0.1.0 (2026-12-04)
 
 First release of `@lpkit-sol/dlmm-pro`, for Meteora DLMM Pro (beta). The other packages are unchanged.
 
